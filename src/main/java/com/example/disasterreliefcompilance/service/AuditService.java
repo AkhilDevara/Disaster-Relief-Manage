@@ -25,7 +25,7 @@ public class AuditService {
     private UserRepository userRepository;
 
     public AuditResponseDTO createAudit(AuditRequestDTO request) {
-        // Business Logic 1: Verify the Officer exists in the User table
+        // Business Logic 1: Verify the Officer exists in the User table.
         User officer = userRepository.findById(request.getOfficerId())
                 .orElseThrow(() -> new RuntimeException("Compliance Officer not found with ID: " + request.getOfficerId()));
 
